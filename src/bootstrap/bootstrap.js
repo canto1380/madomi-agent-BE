@@ -35,7 +35,8 @@ export async function bootstrap() {
 
   const port = env.PORT;
 
-  app.listen(port, () => {
-    console.log(`✅ Servidor escuchando en http://localhost:${port}`);
+  const host = process.env.HOST || '127.0.0.1';
+  app.listen(port, host, () => {
+    console.log(`✅ Servidor escuchando en http://${host}:${port}`);
   });
 }
